@@ -2,25 +2,130 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1c2347;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* DP Institute brand palette */
+  --color-navy: #101f58;
+  --color-navy-700: #1b2f7d;
+  --color-navy-900: #0a1438;
+  --color-navy-50: #e9edf9;
+  --color-accent: #f36b16;
+  --color-accent-600: #d95a0b;
+  --color-accent-50: #fff1e8;
+  --color-soft: #f3f5fa;
+  --color-muted: #5b6488;
+  --color-line: #e1e5f0;
+  --color-success: #16845b;
+  --color-danger: #c93636;
+  /* Headings: Plus Jakarta Sans · Body: Inter · Buttons: Poppins SemiBold */
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-jakarta);
+  --font-ui: var(--font-poppins);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Elements that slide in from the side must never create a sideways scrollbar. clip keeps sticky working. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter), system-ui, sans-serif;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-jakarta), system-ui, sans-serif;
+    color: var(--color-navy);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dot texture */
+.dot-grid {
+  background-image: radial-gradient(rgba(16, 31, 88, 0.18) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+.dot-grid-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+/* Graph-paper texture on dark panels (notebook feel) */
+.bg-grid-dark {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Slow drifting gradient behind dark hero */
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.12);
+  }
+}
+.aurora {
+  animation: aurora 14s ease-in-out infinite;
+}
+
+/* FAQ answers ease open */
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+details[open] > p {
+  animation: faq-open 0.35s ease-out;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-chevron {
+  transform: rotate(180deg);
 }
